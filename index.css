@@ -1,0 +1,380 @@
+:root {
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #ffffff;
+  /* background tuned to match the attached image */
+  --bg-top: #355b68;
+  --bg-bottom: #24424d;
+  background-color: var(--bg-top);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  width: min(1200px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 24px 0;
+}
+
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 320px) 1.25fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr 0.75fr;
+  gap: 18px;
+  align-items: end;
+}
+
+/* Two-column split row used for Reason + Attachment */
+.form-row.split-2 {
+  grid-template-columns: 1.7fr 1.1fr;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Labels and form heading styling to match the reference */
+.field-group label {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.95);
+  margin-bottom: 10px;
+}
+
+.required {
+  color: #80d4ff;
+}
+
+/* Inputs & selects styled as large rounded pills */
+select,
+input[type="date"],
+input[type="text"],
+textarea {
+  height: 54px;
+  padding: 14px 22px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.18);
+  color: rgba(255,255,255,0.96);
+  font-size: 1rem;
+  outline: none;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), inset 0 -6px 18px rgba(0,0,0,0.1);
+}
+
+select,
+input[type="date"] {
+  background-image: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.04) 100%);
+  background-position: center right 18px;
+  background-repeat: no-repeat;
+  background-size: 14px 14px;
+  padding-right: 48px;
+}
+
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24'%3E%3Cpath fill='rgba(255,255,255,0.8)' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+}
+
+input[type="date"] {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='rgba(255,255,255,0.75)' d='M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zm-7-9c-1.66 0-3 1.34-3 3 0 1.3.84 2.4 2 2.82V18h2v-1.18c1.16-.42 2-1.52 2-2.82 0-1.66-1.34-3-3-3z'/%3E%3C/svg%3E");
+}
+
+select option {
+  background: rgba(20, 32, 50, 0.96);
+  color: #fff;
+}
+
+input[type="date"]::-webkit-inner-spin-button,
+input[type="date"]::-webkit-clear-button {
+  display: none;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0;
+  display: block;
+  cursor: pointer;
+}
+
+textarea {
+  height: auto;
+  min-height: 170px;
+  padding: 18px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.06);
+}
+
+select::-ms-expand { display: none; }
+
+select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+.field-group.full {
+  grid-column: 1 / -1;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Make textarea expand to available height inside split layout */
+.form-row.split-2 textarea {
+  min-height: 150px;
+  height: 100%;
+  resize: vertical;
+}
+
+/* Ensure uploader fits nicely and scales */
+.form-row.split-2 .field-group > .dropzone,
+.form-row.split-2 .field-group > .leave-uploader,
+.form-row.split-2 .field-group > div.dropzone {
+  width: 100%;
+}
+
+.metric-card,
+.pill,
+.summary-item,
+.checkbox-card,
+.dropzone,
+.upload-preview,
+.panel-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 22px;
+  padding: 18px;
+  backdrop-filter: blur(14px);
+}
+
+.pill,
+.summary-item,
+.checkbox-card,
+.upload-preview {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.stack {
+  display: grid;
+  gap: 12px;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* Date Duration accent box (small pill on the right) */
+.metric-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  background: rgba(255,255,255,0.06);
+  border-radius: 12px;
+  padding: 10px 14px;
+  height: 56px;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+.attachment-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.attachment-panel label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.9);
+}
+
+.attachment-panel .dropzone {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 28px 16px;
+  border: 1px dashed rgba(255,255,255,0.3);
+  min-height: 210px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.06);
+}
+
+.attachment-panel .dropzone h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: rgba(255,255,255,0.9);
+}
+
+.attachment-panel .dropzone p {
+  margin: 0;
+  color: rgba(255,255,255,0.7);
+}
+
+.attachment-panel .dropzone .glass-btn {
+  margin-top: 16px;
+  width: 160px;
+}
+
+.metric-card strong {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.metric-card .text-small {
+  color: rgba(255,255,255,0.85);
+  font-size: 0.85rem;
+}
+
+.form-row .field-group:nth-child(4) {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.form-row .metric-card {
+  align-items: flex-end;
+  justify-content: center;
+  text-align: right;
+}
+
+/* Small label above the metric to mimic stacked "Date\nDuration" */
+.metric-card .text-small {
+  display: block;
+  font-size: 0.85rem;
+  opacity: 0.95;
+  line-height: 1.05;
+}
+
+.metric-card strong {
+  font-size: 1.05rem;
+  margin-top: 2px;
+}
+
+.checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.checkbox-card {
+  cursor: pointer;
+}
+
+.checkbox-card input {
+  margin-right: 8px;
+}
+
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.dropzone input {
+  display: none;
+}
+
+.progress {
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #ffffff, #7dd3fc);
+  border-radius: inherit;
+}
+
+.status {
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+}
+
+.status.success {
+  background: rgba(16, 185, 129, 0.2);
+  color: #dcfce7;
+}
+
+.status.error {
+  background: rgba(248, 113, 113, 0.22);
+  color: #fee2e2;
+}
+
+.status.warning {
+  background: rgba(251, 191, 36, 0.22);
+  color: #fef3c7;
+}
+
+.action-row {
+  display: flex;
+  gap: 12px;
+}
+
+.action-row button {
+  flex: 1;
+}
+
+@media (max-width: 900px) {
+  .page-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-grid,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
